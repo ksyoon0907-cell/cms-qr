@@ -78,7 +78,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:10px 0 30px}
   }).then(function (it) {
     if (!it) return; var q = it.id, A = { name: it.area, color: it.color, tint: it.tint };
     document.documentElement.style.setProperty('--c', A.color); document.documentElement.style.setProperty('--t', A.tint);
-    var clue = String(it.clue || '').trim() || (it.h || []).concat(it.idea ? [it.idea] : []).join(' ');
+    var clue = String(it.clue || '').trim() || String((it.h || [])[0] || '').trim();
     var dots = '<span class="dots">' + [1, 2, 3, 4, 5].map(function (i) { return '<i class="' + (i <= it.level ? 'on' : '') + '"></i>'; }).join('') + '</span>';
     var con = (it.concepts || []).length ? '<section class="card"><h2>📘 필요한 개념</h2><ul>' + it.concepts.map(function (c) { return '<li>' + inl(c) + '</li>'; }).join('') + '</ul></section>' : '';
     var cl = clue ? '<section class="card clue"><h2>💡 실마리</h2><button type="button" class="open">실마리 보기</button><div class="body">' + para(clue) + '</div></section>' : '';
